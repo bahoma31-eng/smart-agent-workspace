@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "agent_name": "MetaAgent",
+  "created_at": "2026-05-04",
+  "sessions": [],
+  "published_posts": [],
+  "performance_history": [],
+  "learned_patterns": {
+    "best_posting_times": {},
+    "top_performing_hashtags": [],
+    "audience_preferences": {}
+  }
+}

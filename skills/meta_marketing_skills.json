@@ -1,0 +1,101 @@
+{
+  "agent_name": "MetaAgent",
+  "version": "1.0.0",
+  "specialization": "Meta Platforms Marketing",
+  "skills": [
+    {
+      "id": "post_facebook",
+      "name": "نشر على فيسبوك",
+      "description": "نشر منشور نصي أو بصري على صفحة فيسبوك",
+      "tool": "facebook_tool",
+      "method": "create_post",
+      "required_params": ["message", "page_id", "page_token"],
+      "optional_params": ["image_url", "link", "scheduled_time"]
+    },
+    {
+      "id": "post_instagram",
+      "name": "نشر على انستقرام",
+      "description": "نشر صورة أو فيديو على حساب إنستقرام",
+      "tool": "instagram_tool",
+      "method": "create_post",
+      "required_params": ["caption", "image_url", "instagram_account_id"],
+      "optional_params": ["hashtags", "location", "scheduled_time"]
+    },
+    {
+      "id": "send_whatsapp",
+      "name": "إرسال رسالة واتساب",
+      "description": "إرسال رسالة ترويجية عبر WhatsApp Business API",
+      "tool": "whatsapp_tool",
+      "method": "send_message",
+      "required_params": ["to", "message", "phone_id", "token"],
+      "optional_params": ["image_url", "buttons", "template_name"]
+    },
+    {
+      "id": "generate_caption",
+      "name": "توليد نص إعلاني",
+      "description": "كتابة نص تسويقي احترافي بالذكاء الاصطناعي",
+      "tool": "caption_writer",
+      "method": "generate",
+      "required_params": ["product", "platform", "language"],
+      "optional_params": ["tone", "audience", "keywords", "cta"]
+    },
+    {
+      "id": "analyze_performance",
+      "name": "تحليل الأداء",
+      "description": "جلب إحصائيات المنشورات والحساب",
+      "tool": "analytics_tool",
+      "method": "get_insights",
+      "required_params": ["platform", "object_id"],
+      "optional_params": ["metrics", "period"]
+    },
+    {
+      "id": "suggest_hashtags",
+      "name": "اقتراح هاشتاقات",
+      "description": "توليد هاشتاقات مناسبة لزيادة الانتشار",
+      "tool": "caption_writer",
+      "method": "suggest_hashtags",
+      "required_params": ["topic", "platform", "language"],
+      "optional_params": ["niche", "location"]
+    },
+    {
+      "id": "schedule_post",
+      "name": "جدولة المنشور",
+      "description": "تحديد أفضل وقت للنشر بناءً على تحليل الجمهور",
+      "tool": "planner",
+      "method": "get_best_time",
+      "required_params": ["platform", "audience_timezone"],
+      "optional_params": ["target_age_group", "target_gender"]
+    },
+    {
+      "id": "create_story",
+      "name": "إنشاء ستوري",
+      "description": "نشر ستوري على فيسبوك أو انستقرام",
+      "tool": "instagram_tool",
+      "method": "create_story",
+      "required_params": ["media_url", "account_id"],
+      "optional_params": ["sticker", "link", "poll"]
+    }
+  ],
+  "content_templates": {
+    "product_launch": {
+      "ar": "🎉 {product_name} متوفر الآن!\n\n{description}\n\n✅ {feature1}\n✅ {feature2}\n✅ {feature3}\n\n📞 تواصل معنا: {contact}\n\n{hashtags}",
+      "fr": "🎉 {product_name} est maintenant disponible!\n\n{description}\n\n✅ {feature1}\n✅ {feature2}\n✅ {feature3}\n\n📞 Contactez-nous: {contact}\n\n{hashtags}",
+      "en": "🎉 {product_name} is now available!\n\n{description}\n\n✅ {feature1}\n✅ {feature2}\n✅ {feature3}\n\n📞 Contact us: {contact}\n\n{hashtags}"
+    },
+    "promotion": {
+      "ar": "🔥 عرض خاص - لفترة محدودة!\n\n{offer_details}\n\n⏰ ينتهي العرض: {expiry}\n\n👉 {cta}\n\n{hashtags}",
+      "fr": "🔥 Offre spéciale - Durée limitée!\n\n{offer_details}\n\n⏰ Expire le: {expiry}\n\n👉 {cta}\n\n{hashtags}",
+      "en": "🔥 Special Offer - Limited Time!\n\n{offer_details}\n\n⏰ Expires: {expiry}\n\n👉 {cta}\n\n{hashtags}"
+    },
+    "engagement": {
+      "ar": "💬 سؤال اليوم:\n\n{question}\n\nشاركنا رأيك في التعليقات! 👇\n\n{hashtags}",
+      "fr": "💬 Question du jour:\n\n{question}\n\nPartagez votre avis en commentaires! 👇\n\n{hashtags}",
+      "en": "💬 Question of the Day:\n\n{question}\n\nShare your thoughts in the comments! 👇\n\n{hashtags}"
+    }
+  },
+  "hashtag_pools": {
+    "general_ar": ["#تسويق_رقمي", "#اعلانات", "#فيسبوك", "#انستقرام", "#عروض", "#منتجات", "#الجزائر"],
+    "general_fr": ["#marketing", "#publicité", "#facebook", "#instagram", "#promotion", "#Algérie"],
+    "general_en": ["#marketing", "#digitalmarketing", "#socialmedia", "#facebook", "#instagram", "#promotion"]
+  }
+}

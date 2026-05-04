@@ -1,0 +1,86 @@
+# ======================================
+# Meta Marketing Agent - Settings
+# ======================================
+
+agent:
+  name: MetaAgent
+  version: "1.0.0"
+  language: "ar"  # ar, fr, en
+  max_iterations: 10
+  memory_file: "agent/memory/agent_memory.json"
+
+# --- Meta Platforms Configuration ---
+platforms:
+  facebook:
+    enabled: true
+    api_version: "v21.0"
+    base_url: "https://graph.facebook.com"
+    default_post_type: "status"  # status, photo, video, link
+    best_times:
+      - "09:00"
+      - "13:00"
+      - "19:00"
+
+  instagram:
+    enabled: true
+    api_version: "v21.0"
+    base_url: "https://graph.facebook.com"
+    default_post_type: "IMAGE"  # IMAGE, VIDEO, REELS, STORIES
+    best_times:
+      - "11:00"
+      - "14:00"
+      - "17:00"
+
+  whatsapp:
+    enabled: true
+    api_version: "v21.0"
+    base_url: "https://graph.facebook.com"
+    default_message_type: "text"  # text, image, template, interactive
+    max_daily_messages: 1000
+
+# --- AI Content Generation ---
+ai:
+  provider: "gemini"  # gemini, openai, groq
+  model: "gemini-1.5-flash"
+  temperature: 0.7
+  max_tokens: 1024
+  languages:
+    - "ar"
+    - "fr"
+    - "en"
+
+# --- Content Strategy ---
+content:
+  tones:
+    - "professional"    # رسمي
+    - "friendly"        # ودي
+    - "motivational"    # تحفيزي
+    - "informative"     # معلوماتي
+    - "humorous"        # فكاهي
+  hashtag_limits:
+    facebook: 5
+    instagram: 15
+    whatsapp: 0
+  max_caption_length:
+    facebook: 63206
+    instagram: 2200
+    whatsapp: 4096
+
+# --- Scheduling ---
+scheduling:
+  timezone: "Africa/Algiers"  # CET
+  retry_on_failure: true
+  retry_delay_seconds: 30
+  max_retries: 3
+
+# --- Analytics ---
+analytics:
+  enabled: true
+  report_frequency: "daily"  # daily, weekly
+  metrics:
+    - "impressions"
+    - "reach"
+    - "engagement"
+    - "clicks"
+    - "shares"
+    - "comments"
